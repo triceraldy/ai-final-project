@@ -9,7 +9,6 @@
     13주차의 첫 번째 일입니다. 고치기 전에 「명세」부터 복원하세요.
 """
 import csv
-from decimal import Decimal
 
 import config
 
@@ -38,17 +37,8 @@ def 정제(행들, 설정):
             continue
 
         try:
-            텍스트 = 원값.strip()
-            if 텍스트.endswith("분"):
-                값 = int(텍스트[:-1].strip())
-            elif 텍스트.endswith("시간"):
-                분값 = Decimal(텍스트[:-2].strip()) * 60
-                if 분값 != 분값.to_integral_value():
-                    raise ValueError
-                값 = int(분값)
-            else:
-                값 = int(텍스트)
-        except (ValueError, ArithmeticError):
+            값 = int(원값)
+        except ValueError:
             버림["숫자가 아님"] += 1
             continue
 
