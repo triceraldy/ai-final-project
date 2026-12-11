@@ -90,6 +90,28 @@ def _분류별_출력(통계, 제목, 항목, 단위):
 
    
 
+def 그래프_저장하기(통계, 단위, 경로="결과.png"):
+    """분류별 합계를 막대그래프로 PNG 파일에 저장한다."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    plt.rcParams["font.family"] = "Malgun Gothic"
+    plt.rcParams["axes.unicode_minus"] = False
+
+    분류들 = sorted(통계, key=lambda k: -통계[k]["합계"])
+    합계들 = [통계[분류]["합계"] for 분류 in 분류들]
+
+    그림, 축 = plt.subplots()
+    축.bar(분류들, 합계들)
+    축.set_title("분류별 합계")
+    축.set_xlabel("분류")
+    축.set_ylabel("합계 (%s)" % 단위)
+    그림.tight_layout()
+    그림.savefig(경로)
+    plt.close(그림)
+
 
 def 분석하고_출력하기(남김, 설정):
     """분류별 합계 · 건수 · 최댓값과 전체 평균을 화면에 찍는다."""
@@ -108,6 +130,8 @@ def 분석하고_출력하기(남김, 설정):
         print("전체 평균: %.1f %s" % (전체합 / len(남김), 단위))
     else:
         print("전체 평균: 분석할 행이 없습니다")
+
+    그래프_저장하기(통계, 단위)
 
 
 def main():
